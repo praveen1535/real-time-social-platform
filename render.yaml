@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: real-time-social-platform
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      # Optional: attach a PostgreSQL database and set these to persist data.
+      # - key: SPRING_DATASOURCE_URL
+      #   value: jdbc:postgresql://host:5432/dbname
+      # - key: SPRING_DATASOURCE_USERNAME
+      #   value: your-db-user
+      # - key: SPRING_DATASOURCE_PASSWORD
+      #   sync: false
